@@ -1,0 +1,32 @@
+{% extends "crm/base.html" %}
+{% block nav_contacts %}active{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+  <h1 style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.03em;">Kontaktit</h1>
+  <a href="/admin/crm/contact/add/" style="background:var(--accent);color:white;padding:.55rem 1.1rem;border-radius:8px;text-decoration:none;font-size:.85rem;font-weight:500;">+ Uusi kontakti</a>
+</div>
+<div style="display:grid;gap:.7rem;">
+  {% for c in contacts %}
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:white;flex-shrink:0;">
+        {{ c.first_name|first }}{{ c.last_name|first }}
+      </div>
+      <div>
+        <div style="font-weight:500;font-size:.95rem;">{{ c.full_name }}</div>
+        <div style="font-size:.8rem;color:var(--muted);">{{ c.title }}{% if c.title and c.company %} · {% endif %}{{ c.company }}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      {% if c.email %}<a href="mailto:{{ c.email }}" style="font-size:.8rem;color:var(--accent2);text-decoration:none;">{{ c.email }}</a>{% endif %}
+      <span style="font-size:.75rem;color:var(--muted);">{{ c.lead_count }} liidiä</span>
+      <span class="badge" style="background:rgba(124,111,224,.15);color:var(--accent);">{{ c.get_role_display }}</span>
+    </div>
+  </div>
+  {% empty %}
+  <div class="card" style="text-align:center;padding:3rem;color:var(--muted);">
+    <p>Ei kontakteja vielä. <a href="/admin/crm/contact/add/" style="color:var(--accent);">Lisää ensimmäinen →</a></p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

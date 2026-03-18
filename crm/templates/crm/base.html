@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM</title>
+  <!-- [PLACEHOLDER: Vaihda tähän oikea nimi ja favicon] -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0F0F1A; --surface: #1A1A2E; --surface2: #232340;
+      --accent: #7C6FE0;        /* [PLACEHOLDER: Vaihda brändiväri] */
+      --accent2: #5EEAD4;       /* [PLACEHOLDER: Vaihda toissijainen väri] */
+      --text: #F0EFFF; --muted: #8888AA; --border: rgba(255,255,255,.08);
+      --won: #10B981; --lost: #EF4444; --warn: #F59E0B;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+    /* ── Kopiointiesto ── */
+    body { -webkit-user-select:none; -moz-user-select:none; user-select:none; }
+    img  { -webkit-user-drag:none; pointer-events:none; }
+
+    nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0 1.5rem; display:flex; align-items:center; height:56px; gap:2rem; }
+
+    /* [PLACEHOLDER: Logo-alue — vaihda span sisältö oikeaan logoon/nimeen] */
+    .brand { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; color:var(--text); letter-spacing:-.02em; }
+    .brand em { color:var(--accent); font-style:normal; }
+
+    .nav-links { display:flex; gap:1.5rem; }
+    .nav-links a { color:var(--muted); font-size:.85rem; text-decoration:none; transition:.2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text); }
+    .container { max-width:1280px; margin:0 auto; padding:2rem 1.5rem; }
+    .badge { display:inline-block; padding:.15rem .6rem; border-radius:999px; font-size:.7rem; font-weight:500; }
+    .card { background:var(--surface); border-radius:12px; border:1px solid var(--border); padding:1.2rem; }
+
+    footer {
+      border-top:1px solid var(--border);
+      padding:1rem 1.5rem;
+      text-align:center;
+      font-size:.72rem;
+      color:var(--muted);
+      margin-top:3rem;
+    }
+  </style>
+
+  <script>
+    /* ── Kopiointiesto ── */
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && ['c','u','s','a','p'].includes(e.key.toLowerCase())) e.preventDefault();
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase()))) e.preventDefault();
+    });
+  </script>
+</head>
+<body>
+<nav>
+  <!-- [PLACEHOLDER: Vaihda tähän oikea logo-kuva tai nimi] -->
+  <div class="brand"><em>●</em>&nbsp;CRM</div>
+  <div class="nav-links">
+    <a href="/" class="{% block nav_pipeline %}{% endblock %}">Myyntiputki</a>
+    <a href="/contacts/" class="{% block nav_contacts %}{% endblock %}">Kontaktit</a>
+    <a href="/admin/">Admin ↗</a>
+  </div>
+</nav>
+
+<div class="container">{% block content %}{% endblock %}</div>
+
+<footer>
+  &copy; 2025–2026 Value4C Oy. Kaikki oikeudet pidätetään. Tämä ohjelmisto on tekijänoikeudella suojattu eikä sitä saa kopioida, jakaa tai muokata ilman kirjallista lupaa.
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends "crm/base.html" %}
+{% block nav_pipeline %}active{% endblock %}
+{% block content %}
+<div style="margin-bottom:.8rem;"><a href="/" style="color:var(--muted);font-size:.85rem;text-decoration:none;">← Myyntiputki</a></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">
+  <div>
+    <h1 style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:-.03em;">{{ lead.title }}</h1>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:.3rem;">{{ lead.contact.full_name }} · {{ lead.contact.company }} · {{ lead.get_source_display }}</p>
+  </div>
+  <div style="text-align:right;">
+    <span class="badge" style="background:rgba(124,111,224,.2);color:var(--accent);font-size:.82rem;padding:.3rem .9rem;">{{ lead.get_stage_display }}</span>
+    <div style="margin-top:.5rem;"><a href="/admin/crm/lead/{{ lead.pk }}/change/" style="color:var(--accent);font-size:.82rem;text-decoration:none;">Muokkaa →</a></div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.2rem;">
+  <div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div style="font-family:'Syne',sans-serif;font-weight:600;margin-bottom:.8rem;">Aktiviteetit</div>
+      {% for a in activities %}
+      <div style="display:flex;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--border);{% if forloop.last %}border:none;{% endif %}">
+        <div style="font-size:.72rem;color:var(--muted);white-space:nowrap;padding-top:.15rem;">{{ a.date }}</div>
+        <div>
+          <div style="font-size:.78rem;font-weight:500;color:var(--accent);">{{ a.get_activity_type_display }}</div>
+          <div style="font-size:.82rem;color:var(--muted);margin-top:.15rem;">{{ a.description }}</div>
+        </div>
+      </div>
+      {% empty %}
+      <p style="color:var(--muted);font-size:.85rem;">Ei aktiviteetteja. <a href="/admin/crm/lead/{{ lead.pk }}/change/" style="color:var(--accent);">Lisää adminissa →</a></p>
+      {% endfor %}
+    </div>
+    {% if lead.notes %}
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-weight:600;margin-bottom:.6rem;">Muistiinpanot</div>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.7;">{{ lead.notes }}</p>
+    </div>
+    {% endif %}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1rem;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-weight:600;margin-bottom:.8rem;">Arvo</div>
+      {% if lead.estimated_value_eur %}
+      <div style="font-size:1.8rem;font-weight:600;color:var(--accent2);">{{ lead.estimated_value_eur|floatformat:0 }} €</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:.2rem;">Todennäköisyys {{ lead.probability_pct }}%</div>
+      <div style="font-size:1rem;color:var(--accent);margin-top:.5rem;font-weight:500;">≈ {{ lead.weighted_value|floatformat:0 }} € painotettu</div>
+      {% else %}
+      <p style="color:var(--muted);font-size:.85rem;">Ei arvioitu</p>
+      {% endif %}
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-weight:600;margin-bottom:.8rem;">Tiedot</div>
+      <div style="display:flex;flex-direction:column;gap:.6rem;font-size:.83rem;">
+        <div><span style="color:var(--muted);">Palvelu:</span> <strong>{{ lead.get_service_type_display }}</strong></div>
+        <div><span style="color:var(--muted);">Lähde:</span> <strong>{{ lead.get_source_display }}</strong></div>
+        {% if lead.next_action %}
+        <div><span style="color:var(--muted);">Seuraava askel:</span><br><strong style="color:var(--warn);">{{ lead.next_action }}</strong></div>
+        {% endif %}
+        {% if lead.next_action_date %}
+        <div><span style="color:var(--muted);">Päivämäärä:</span> <strong style="color:var(--warn);">{{ lead.next_action_date }}</strong></div>
+        {% endif %}
+        <div><span style="color:var(--muted);">Luotu:</span> <strong>{{ lead.created_at|date:"d.m.Y" }}</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
